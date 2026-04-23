@@ -1,0 +1,14 @@
+services:
+  aura-backend:
+    build: .
+    ports:
+      - "${PORT:-8000}:8000"
+    env_file:
+      - .env
+    volumes:
+      - db-data:/app/data
+      - ./keys:/app/keys:ro
+    restart: unless-stopped
+
+volumes:
+  db-data:
