@@ -340,6 +340,56 @@ GET /api/v1/indices?location=116.41,39.92&type=0&lang=zh
 
 ---
 
+## 7. 城市搜索
+
+```
+GET /api/v1/city/search?location=beijing&lang=en
+```
+
+**Query Parameters:**
+- `location` (必填): 城市名称（支持中英文、拼音）
+- `lang` (可选): 语言，默认 `zh`
+
+**Response 200:**
+```json
+{
+  "code": "200",
+  "location": [
+    {
+      "name": "Beijing",
+      "id": "101010100",
+      "lat": "39.90498",
+      "lon": "116.40528",
+      "adm2": "Beijing",
+      "adm1": "Beijing",
+      "country": "China",
+      "tz": "Asia/Shanghai",
+      "utcOffset": "+08:00",
+      "isDst": "0",
+      "type": "city",
+      "rank": "10",
+      "fxLink": "https://www.qweather.com/weather/beijing-101010100.html"
+    }
+  ]
+}
+```
+
+**关键字段说明:**
+- `name`: 城市名称
+- `lat`: 纬度
+- `lon`: 经度
+- `adm1`: 一级行政区（省/州）
+- `adm2`: 二级行政区（市）
+- `country`: 国家
+
+**使用场景:**
+前端可以：
+1. 搜索城市获取经纬度
+2. 缓存多个城市信息
+3. 用 `lat,lon` 调用天气 API
+
+---
+
 ## 数据字段映射表
 
 | 前端需求 | API 端点 | 字段路径 |

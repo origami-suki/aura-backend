@@ -48,4 +48,12 @@ curl "$BASE_URL/api/v1/user/location" \
   -H "X-Device-ID: nonexistent-device" \
   -w "\nStatus: %{http_code}\n\n"
 
+echo "10. 测试城市搜索（中文）"
+curl "$BASE_URL/api/v1/city/search?location=北京&lang=zh" \
+  -w "\nStatus: %{http_code}\n\n"
+
+echo "11. 测试城市搜索（英文）"
+curl "$BASE_URL/api/v1/city/search?location=beijing&lang=en" \
+  -w "\nStatus: %{http_code}\n\n"
+
 echo "=== 测试完成 ==="

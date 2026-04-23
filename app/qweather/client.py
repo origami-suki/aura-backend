@@ -32,3 +32,6 @@ class QWeatherClient:
 
     async def indices(self, location: str, type: str = "0", lang: str = "zh") -> dict:
         return await self._request("/v7/indices/1d", {"location": location, "type": type, "lang": lang})
+
+    async def city_search(self, location: str, lang: str = "zh") -> dict:
+        return await self._request("/v2/city/lookup", {"location": location, "lang": lang})
