@@ -2,6 +2,11 @@
 
 基于 FastAPI 的天气/AQI 后端服务，代理和风天气 API。
 
+## 文档
+
+- **[API 接口文档](API.md)** - 完整的接口说明和响应示例
+- **[和风天气官方文档](https://dev.qweather.com/)** - 数据源 API 文档
+
 ## 快速开始
 
 1. 配置环境变量：
@@ -19,7 +24,8 @@ docker compose up --build
 
 ## API 文档
 
-启动后访问 http://localhost:8000/docs 查看 OpenAPI 文档。
+- 完整接口文档：[API.md](API.md)
+- OpenAPI 交互文档：http://localhost:8000/docs
 
 ## 测试命令
 

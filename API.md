@@ -5,6 +5,33 @@
 - **Base URL**: `http://your-server:8000`
 - **Content-Type**: `application/json`
 
+## 多语言支持
+
+所有天气、AQI、生活指数接口都支持 `lang` 参数：
+
+**支持的语言：**
+- `zh` - 中文（默认）
+- `en` - 英文
+- `ja` - 日语
+- `ko` - 韩语
+- `de` - 德语
+- `fr` - 法语
+- `es` - 西班牙语
+- `pt` - 葡萄牙语
+- `it` - 意大利语
+- `ru` - 俄语
+- `th` - 泰语
+- `ar` - 阿拉伯语
+
+**示例：**
+```bash
+# 英文
+curl "http://localhost:8000/api/v1/weather/now?location=116.41,39.92&lang=en"
+
+# 中文
+curl "http://localhost:8000/api/v1/weather/now?location=116.41,39.92&lang=zh"
+```
+
 ---
 
 ## 1. 用户位置管理
