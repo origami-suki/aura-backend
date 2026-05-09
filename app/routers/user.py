@@ -45,9 +45,9 @@ async def get_location(
         if not row:
             raise HTTPException(status_code=404, detail="No location found for this device")
         return {
-            "device_id": row[0],
-            "longitude": row[1],
-            "latitude": row[2],
-            "city_name": row[3],
-            "updated_at": row[4]
+            "device_id": row["device_id"],
+            "longitude": row["longitude"],
+            "latitude": row["latitude"],
+            "city_name": row["city_name"],
+            "updated_at": row["updated_at"]
         }
