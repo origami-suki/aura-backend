@@ -1,6 +1,9 @@
 services:
   aura-backend:
-    build: .
+    build:
+      context: .
+      args:
+        USE_ALIYUN_PIP: ${USE_ALIYUN_PIP:-}
     ports:
       - "${PORT:-8000}:8000"
     env_file:
